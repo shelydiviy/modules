@@ -1,0 +1,33 @@
+{{ header }}{{ column_left }}
+<div id="content">
+    <div class="page-header">
+        <div class="container-fluid">
+            <h1>{{ heading_title }}</h1>
+            <ul class="breadcrumb">
+                {% for breadcrumb in breadcrumbs %}
+                    <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card-body">
+                <div class="index-ninja-container index-ninja-main">
+                    <a href="https://2index.ninja" target="_blank" rel="noopener noreferrer">
+                        <img src="/extension/twoindexninja/admin/view/image/svg/logo.svg" alt="Logo 2Index Ninja" class="mb-3">
+                    </a>
+
+                    <p>{{ text_plugin_description }}</p>
+
+                    <div class="index-ninja-buttons">
+                        <a href="{{ link_indexing }}" class="btn btn-primary">{{ button_indexing_pages }}</a>
+                        <a href="{{ link_settings }}" class="btn btn-secondary">{{ button_settings }}</a>
+                        <a href="{{ link_faq }}" class="btn btn-secondary">{{ button_faq }}</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ footer }}

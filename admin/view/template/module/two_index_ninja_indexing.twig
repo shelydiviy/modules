@@ -1,0 +1,156 @@
+{{ header }}{{ column_left }}
+<div id="content">
+    <div class="page-header">
+        <div class="container-fluid">
+            <div class="float-end">
+                <a href="{{ link_add_pages }}" data-bs-toggle="tooltip" title="{{ button_add_pages }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i></a>
+            </div>
+            <h1>{{ heading_title }}</h1>
+            <ul class="breadcrumb">
+                {% for breadcrumb in breadcrumbs %}
+                    <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="container-fluid">
+        {% if error_warning %}
+            <div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> {{ error_warning }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        {% endif %}
+        {% if success %}
+            <div class="alert alert-success alert-dismissible"><i class="fa-solid fa-check-circle"></i> {{ success }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        {% endif %}
+        <div class="card">
+            <div class="card-header"><i class="fa-solid fa-chart-line"></i> {{ menu_indexing }}</div>
+            <div class="card-body">
+                <div class="index-ninja-container index-ninja-indexing-pages">
+                    {% if project %}
+                        {# Plan Section #}
+                        <h2>{{ text_plan_title }}</h2>
+                        <div class="index-ninja-section">
+                            <div class="block-tariff">{{ text_tariff }} <strong>{{ account.tariff }}</strong></div>
+                            <div class="block-info">
+                                <div class="info-item"><strong>{{ text_available_projects }}</strong> {{ account.available_projects }}</div>
+                                <div class="info-item"><strong>{{ text_available_links }}</strong> {{ account.available_links }}</div>
+                                <div class="info-item"><strong>{{ text_sending_speed }}</strong> {{ account.link_sending_speed }} {{ text_per_day }}</div>
+                                <div class="info-item"><strong>{{ text_price }}</strong> {{ account.link_cost }} {{ text_per_link }}</div>
+                            </div>
+                        </div>
+
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <a href="{{ link_add_pages }}" data-bs-toggle="tooltip" title="{{ button_add_pages }}" class="btn btn-primary"><i class="fa-solid fa-plus"></i> {{ button_add_pages }}</a>
+                        </div>
+
+                        {# Sources Section #}
+                        <h4>{{ text_sources }}</h4>
+                        <div class="index-ninja-section table-responsive">
+                            <table class="index-ninja-table table table-bordered" id="sources-table" {% if not sources %}style="display:none;"{% endif %}>
+                                <thead>
+                                <tr>
+                                    <th>{{ col_source }}</th>
+                                    <th>{{ col_type }}</th>
+                                    <th>{{ col_added }}</th>
+                                    <th>{{ col_processed }}</th>
+                                    <th>{{ col_status }}</th>
+                                    <th>{{ col_found_links }}</th>
+                                    <th>{{ col_added_links }}</th>
+                                    <th>{{ col_invalid_links }}</th>
+                                    <th class="text-center">{{ col_watch }}</th>
+                                    <th></th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                {% for source in sources %}
+                                    <tr id="source-tr-{{ source.id }}">
+                                        <td>
+                                            {% if source.type == 'sitemap' %}
+                                                <a href="{{ source.name }}" title="{{ col_source }}" target="_blank">{{ source.name }}</a>
+                                            {% else %}
+                                                {{ source.name }}
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ source.type }}</td>
+                                        <td>{{ source.created_at|date("Y-m-d H:i:s") }}</td>
+                                        <td>{{ source.processing_date ? source.processing_date|date("Y-m-d H:i:s") : text_not_processed }}</td>
+                                        <td>
+                                            {% if source.status == 'error' %}
+                                                <span class="text-danger pointer dashed" title="{{ source.error_message }}">{{ source.status }}</span>
+                                            {% else %}
+                                                <span class="text-success">{{ source.status }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td class="text-center">{{ source.total_links }}</td>
+                                        <td class="text-center">{{ source.added_links }}</td>
+                                        <td class="text-center">{{ source.invalid_links }}</td>
+                                        <td class="text-center watch-icons">
+                                            {% if source.type == 'sitemap' %}
+                                                <button class="button-toggle-watch-status {{ source.watch ? 'watched' : '' }}" data-id="{{ source.id }}" data-watched="{{ source.watch ? 'true' : 'false' }}" data-url="{{ ajax_toggle_watch }}"></button>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <button class="btn btn-sm btn-danger button-remove-source" data-id="{{ source.id }}" data-url="{{ ajax_delete_source }}">{{ button_delete }}</button>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                            <div id="no-sources-found" {% if sources %}style="display: none;"{% endif %}>{{ text_no_sources_found }}</div>
+                        </div>
+
+                        {# Sent Links Section #}
+                        <h4>{{ text_sent_links }}</h4>
+                        <div class="index-ninja-section">
+                            <div class="index-ninja-sent-info">
+                                <span title="{{ text_google_sent }}"><img src="/extension/twoindexninja/admin/view/image/svg/google.svg" alt="Google"> {{ project.links_sent_google|default(0) }}</span>
+                                <span title="{{ text_yandex_sent }}"><img src="/extension/twoindexninja/admin/view/image/svg/yandex.svg" alt="Yandex"> {{ project.links_sent_yandex|default(0) }}</span>
+                                <span title="{{ text_bing_sent }}"><img src="/extension/twoindexninja/admin/view/image/svg/bing.svg" alt="Bing"> {{ project.links_sent_bing|default(0) }}</span>
+                            </div>
+                        </div>
+
+                        {# Statistics Section #}
+                        <h4>{{ text_statistics }}</h4>
+                        <div class="index-ninja-section table-responsive">
+                            <table class="index-ninja-table table table-bordered">
+                                <thead>
+                                <tr>
+                                    <th>{{ col_status }}</th>
+                                    <th class="text-center">{{ col_count }}</th>
+                                    <th>{{ col_actions }}</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr>
+                                    <td><strong>{{ row_in_queue }}</strong></td>
+                                    <td class="text-center" id="td-queue-count">{{ project.in_queue|default(0) }}</td>
+                                    <td>
+                                        <a href="{{ project.download_queue_url }}" class="btn btn-sm btn-primary" target="_blank">{{ button_download_report }}</a>
+                                        <button class="btn btn-sm btn-danger" id="clear-queue-button" data-url="{{ ajax_clear_queue }}">{{ button_clear_queue }}</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>{{ row_sent }}</strong></td>
+                                    <td class="text-center">{{ project.sent_links|default(0) }}</td>
+                                    <td><a href="{{ project.download_sent_url }}" class="btn btn-sm btn-primary" target="_blank">{{ button_download_report }}</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>{{ row_indexed }}</strong><small>{{ text_indexed_google_only }}</small></td>
+                                    <td class="text-center">{{ project.indexed|default(0) }}</td>
+                                    <td><a href="{{ project.download_indexed_url }}" class="btn btn-sm btn-primary" target="_blank">{{ button_download_report }}</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>{{ row_not_indexed }}</strong></td>
+                                    <td class="text-center">{{ project.not_indexed|default(0) }}</td>
+                                    <td><a href="{{ project.download_unindexed_url }}" class="btn btn-sm btn-primary" target="_blank">{{ button_download_report }}</a></td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="alert alert-warning">{{ text_failed_load }}</div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ footer }}

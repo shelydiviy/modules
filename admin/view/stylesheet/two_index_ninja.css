@@ -1,0 +1,406 @@
+.index-ninja-container {
+    max-width: calc(100% - 57px);
+    margin: 20px 0;
+    padding: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.index-ninja-container h1 {
+    margin-bottom: 15px;
+}
+
+.index-ninja-container .button {
+    height: 32px;
+    padding: 0 20px !important;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    text-align: center;
+    min-width: 150px;
+}
+
+.index-ninja-container .button-primary {
+
+}
+
+.index-ninja-container .button-simple {
+    background: none;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    color: #cd0000f0;
+    transition: 0.5s;
+}
+
+.index-ninja-container .button-simple:hover {
+    color: #000000;
+}
+
+.index-ninja-container .form-section {
+    display: none;
+    margin-bottom: 20px;
+}
+
+.index-ninja-container .form-section .index-ninja-settings-section {
+    align-items: end;
+}
+
+.index-ninja-container .form-section textarea {
+    height: 200px;
+    width: 400px;
+    max-width: 100%;
+}
+
+.index-ninja-container .form-section.active {
+    display: flex;
+}
+
+.index-ninja-container .w-100 {
+    width: 100%;
+    margin-top: -8px;
+}
+
+.index-ninja-container #submit-all-new-pages {
+    margin-top: 2px;
+}
+
+.index-ninja-container .error-wrapper {
+    margin-bottom: 0 !important;
+}
+
+.index-ninja-container .error-wrapper.error {
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.index-ninja-container .error-text {
+    display: none;
+    color: #dd0b20;
+    font-size: 0.7rem;
+}
+
+.index-ninja-container .text-center {
+    text-align: center;
+}
+
+.index-ninja-container .text-green {
+    color: #00a32a;
+}
+
+.index-ninja-container .text-red {
+    color: #cd0000f0;
+}
+
+.index-ninja-container .pointer {
+    cursor: pointer;
+}
+
+.index-ninja-container .dashed {
+    border-bottom: 1px #ccc dashed;
+}
+
+.index-ninja-container .watch-icons .button-toggle-watch-status {
+    width: 20px;
+    height: 20px;
+    background: url("../image/svg/checkbox-empty.svg") no-repeat;
+    background-size: contain;
+    cursor: pointer;
+    border: none;
+}
+
+.index-ninja-container .watch-icons .button-toggle-watch-status.watched {
+    background: url("../image/svg/checkbox-checked.svg") no-repeat;
+    background-size: contain;
+}
+
+.index-ninja-container .watch-icons .button-toggle-watch-status.loading {
+    background: url("../image/svg/sand-watch.svg") no-repeat;
+    background-size: contain;
+}
+
+.index-ninja-container a:focus {
+    box-shadow: none !important;
+}
+
+.index-ninja-table {
+    border-collapse: collapse;
+}
+
+.index-ninja-table th, .index-ninja-table td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+.index-ninja-table thead tr {
+    background: linear-gradient(225deg, #163152 0%, #4c113c 100%);
+}
+
+.index-ninja-table thead tr th {
+    background: transparent;
+}
+
+.index-ninja-table th {
+    color: #ddd;
+    font-weight: 300;
+}
+
+.index-ninja-table small {
+    display: block;
+}
+
+.index-ninja-sent-info {
+    background-color: #f0f0f1;
+    padding: 10px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 1.3rem;
+    font-weight: 300;
+}
+
+.index-ninja-sent-info span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: default;
+}
+
+.index-ninja-sent-info span img {
+    max-width: 23px;
+}
+
+.index-ninja-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.index-ninja-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.index-ninja-settings-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    align-items: center;
+    margin-bottom: 25px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.index-ninja-settings-section p {
+    margin: 0;
+}
+
+.index-ninja-settings-section form {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.index-ninja-settings-section input[type="text"] {
+    width: 400px;
+    padding: 2px 10px;
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.index-ninja-section select {
+    padding: 8px 30px 8px 20px;
+    font-size: 1.1rem;
+}
+
+.index-ninja-indexing-pages .block-tariff {
+    color: #ffffffe3;
+    padding: 15px 20px 20px 40px;
+    border-radius: 5px;
+    background: linear-gradient(225deg, #163152 0%, #4c113c 100%);
+    min-width: 200px;
+    position: relative;
+}
+
+.index-ninja-indexing-pages .block-tariff:before {
+    content: "";
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    bottom: -14px;
+    left: -14px;
+    background: url('../image/svg/wave.svg') center center no-repeat;
+    background-size: 100% 100%;
+}
+
+.index-ninja-indexing-pages .block-tariff strong {
+    display: block;
+    font-size: 1.2rem;
+    margin-top: 2px;
+    color: #fff;
+}
+
+.index-ninja-indexing-pages .block-info {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    height: 73px;
+    background: #f0f0f1;
+    border-radius: 5px;
+}
+
+.index-ninja-indexing-pages .info-item {
+    text-align: center;
+    padding: 10px 20px;
+    border-left: 1px #fff solid;
+    color: #2c3338;
+    font-size: 1.2rem;
+    font-weight: 600;
+    cursor: default;
+}
+
+.index-ninja-indexing-pages .info-item strong {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 1rem;
+    color: #878787;
+    font-weight: 300;
+}
+
+.index-ninja-indexing-pages .info-item label {
+    cursor: pointer;
+}
+
+.index-ninja-indexing-pages .block-engine {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    background: #f0f0f1;
+    border-radius: 5px;
+}
+
+.index-ninja-indexing-pages .block-engine input {
+    margin-top: 3px;
+}
+
+.index-ninja-indexing-pages .block-engine .info-item {
+    padding: 16px 20px 22px 50px;
+    font-weight: 400;
+}
+
+.index-ninja-faq {
+    margin-top: 20px;
+}
+
+.index-ninja-faq h2 {
+    margin-bottom: 15px;
+}
+
+.index-ninja-faq dl {
+    border-radius: 4px;
+}
+
+.index-ninja-faq dt {
+    background-color: #f8f9fa;
+    padding: 10px 15px;
+    font-weight: bold;
+    border: 1px solid #ddd;
+    border-bottom: 0;
+}
+
+.index-ninja-faq dd {
+    padding: 10px 15px;
+    margin-left: 0;
+    border: 1px solid #ddd;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 768px) {
+
+    .index-ninja-container {
+        max-width: 100%;
+        padding: 10px;
+    }
+
+    .index-ninja-container h1 {
+        font-size: 1.5em;
+    }
+
+    .index-ninja-container h2, .index-ninja-container h4 {
+        font-size: 1.2em;
+    }
+
+    .index-ninja-container .index-ninja-buttons {
+        flex-direction: column;
+    }
+
+    .index-ninja-container .button {
+        min-width: auto;
+        width: 100%;
+        margin-bottom: 10px;
+        box-sizing: border-box;
+    }
+
+    .index-ninja-container .error-wrapper {
+        width: 100%;
+    }
+
+    .index-ninja-container .error-wrapper.error {
+        width: calc(100% - 25px);
+    }
+
+    .index-ninja-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .index-ninja-indexing-pages .block-info {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    .index-ninja-indexing-pages .info-item {
+        border-bottom: 1px #fff solid;
+    }
+
+    .index-ninja-indexing-pages .block-engine {
+        grid-template-columns: 1fr;
+    }
+
+    .index-ninja-table {
+        display: block;
+        overflow-x: auto;
+        width: 100%;
+    }
+
+    .index-ninja-table th, .index-ninja-table td {
+        padding: 10px;
+    }
+
+    .index-ninja-sent-info {
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+    .index-ninja-settings-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .index-ninja-settings-section input[type="text"], .index-ninja-container .form-section textarea {
+        width: 100%;
+    }
+
+    .index-ninja-container .form-section.active {
+        flex-direction: column;
+    }
+}

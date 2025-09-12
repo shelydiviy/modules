@@ -1,0 +1,51 @@
+{{ header }}{{ column_left }}
+<div id="content">
+    <div class="page-header">
+        <div class="container-fluid">
+            <h1>{{ heading_title }}</h1>
+            <ul class="breadcrumb">
+                {% for breadcrumb in breadcrumbs %}
+                    <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="card">
+            <div class="card-header"><i class="fa-solid fa-question-circle"></i> {{ text_faq_title }}</div>
+            <div class="card-body">
+                <div class="index-ninja-container index-ninja-faq">
+                    <dl>
+                        <dt>{{ text_q1 }}</dt>
+                        <dd>{{ text_a1 }}</dd>
+
+                        <dt>{{ text_q2 }}</dt>
+                        <dd>{{ text_a2 }}</dd>
+
+                        <dt>{{ text_q3 }}</dt>
+                        <dd>{{ text_a3 }}</dd>
+
+                        <dt>{{ text_q4 }}</dt>
+                        <dd>{{ text_a4 }}</dd>
+
+                        <dt>{{ text_q5 }}</dt>
+                        <dd>{{ text_a5 }}</dd>
+
+                        <dt>{{ text_q6 }}</dt>
+                        <dd>{{ text_a6 }}</dd>
+
+                        <dt>{{ text_q7 }}</dt>
+                        <dd>{{ text_a7 }}</dd>
+
+                        <dt>{{ text_q8 }}</dt>
+                        <dd>{{ text_a8 }}</dd>
+
+                        <dt>{{ text_q9 }}</dt>
+                        <dd>{{ text_a9 }}</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{{ footer }}

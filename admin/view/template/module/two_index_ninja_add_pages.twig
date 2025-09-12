@@ -1,0 +1,107 @@
+{{ header }}{{ column_left }}
+<div id="content">
+    <div class="page-header">
+        <div class="container-fluid">
+            <div class="float-end">
+                <button type="submit" form="add-pages-form" data-bs-toggle="tooltip" title="{{ button_send }}" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+            </div>
+            <h1>{{ heading_title }}</h1>
+            <ul class="breadcrumb">
+                {% for breadcrumb in breadcrumbs %}
+                    <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+    <div class="container-fluid">
+        {% if error_warning %}
+            <div class="alert alert-danger alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> {{ error_warning }} <button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+        {% endif %}
+        <div class="card">
+            <div class="card-header"><i class="fa-solid fa-plus-circle"></i> {{ text_add_pages_title }}</div>
+            <div class="card-body">
+                <form action="{{ action_url }}" method="post" enctype="multipart/form-data" id="add-pages-form">
+                    <div class="index-ninja-container index-ninja-indexing-pages">
+
+                        {# Search Engines #}
+                        <h2>{{ text_search_engines }}</h2>
+                        <p>{{ text_select_engines }}</p>
+                        <div class="index-ninja-section engines-wrapper">
+                            <div class="error-wrapper">
+                                <div class="block-engine">
+                                    <div class="info-item form-check">
+                                        <input class="form-check-input" type="checkbox" id="google" name="engine[]" value="google">
+                                        <label class="form-check-label" for="google">{{ entry_engine_google }}</label>
+                                    </div>
+                                    <div class="info-item form-check">
+                                        <input class="form-check-input" type="checkbox" id="yandex" name="engine[]" value="yandex">
+                                        <label class="form-check-label" for="yandex">{{ entry_engine_yandex }}</label>
+                                    </div>
+                                    <div class="info-item form-check">
+                                        <input class="form-check-input" type="checkbox" id="bing" name="engine[]" value="bing">
+                                        <label class="form-check-label" for="bing">{{ entry_engine_bing }}</label>
+                                    </div>
+                                </div>
+                                <span class="error-text" id="add-pages-form-engine-error" style="display: none;"></span>
+                            </div>
+                        </div>
+
+                        {# Source of Pages #}
+                        <h2>{{ text_source_of_pages }}</h2>
+                        <div class="index-ninja-section">
+                            <select id="add-pages-form-source" name="source" class="form-select">
+                                <option value="">{{ entry_source_type }}</option>
+                                <option value="sitemap">{{ entry_source_sitemap }}</option>
+                                <option value="list">{{ entry_source_list }}</option>
+                                <option value="file">{{ entry_source_file }}</option>
+                            </select>
+                        </div>
+
+                        {# Sitemap Section #}
+                        <div id="sitemap-section" class="form-section mt-3 p-3 border rounded" style="display: none;">
+                            <h2>{{ text_sitemap_link_form }}</h2>
+                            <div class="mb-3 error-wrapper">
+                                <input type="text" id="add-pages-form-sitemap-link" name="sitemap_link" placeholder="{{ entry_sitemap_link }}" class="form-control">
+                                <span class="error-text invalid-feedback"></span>
+                            </div>
+                            <div class="form-check mb-3">
+                                <input type="checkbox" id="submit-all-new-pages" name="submit_all_new_pages" value="1" class="form-check-input">
+                                <label for="submit-all-new-pages" class="form-check-label">{{ text_sitemap_watch_help }}</label>
+                            </div>
+                            <button type="submit" class="btn btn-primary">{{ button_send }}</button>
+                        </div>
+
+                        {# List Section #}
+                        <div id="list-section" class="form-section mt-3 p-3 border rounded" style="display: none;">
+                            <h2>{{ text_list_form }}</h2>
+                            <div class="mb-3 error-wrapper">
+                                <textarea id="add-pages-form-list-links" name="list_links" placeholder="{{ entry_list_links }}" class="form-control" rows="8"></textarea>
+                                <span class="error-text invalid-feedback"></span>
+                            </div>
+                            <p class="form-text">{{ text_list_limit_help }}</p>
+                            <button type="submit" class="btn btn-primary">{{ button_send }}</button>
+                        </div>
+
+                        {# File Section #}
+                        <div id="file-section" class="form-section mt-3 p-3 border rounded" style="display: none;">
+                            <h2>{{ text_file_form }}</h2>
+                            <div class="mb-3 error-wrapper">
+                                <label for="add-pages-form-file-input" class="btn btn-secondary">{{ button_select_file }}</label>
+                                <input type="file" id="add-pages-form-file-input" name="file_input" accept=".txt" class="d-none">
+                                <span class="error-text invalid-feedback"></span>
+                            </div>
+                            <div class="form-text">
+                                <p>{{ text_file_type_help }}</p>
+                                <p>{{ text_file_size_help }}</p>
+                                <p>{{ text_file_limit_help }}</p>
+                            </div>
+                            <button type="submit" class="btn btn-primary">{{ button_send }}</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{{ footer }}
